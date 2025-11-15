@@ -1,0 +1,16 @@
+
+<div class="form-container">
+  <h2>Login</h2>
+  <% if (typeof error !== 'undefined') { %><p class="error"><%= error %></p><% } %>
+  <form action="/login" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Email</label>
+    <input type="email" name="email" required />
+    <label>Password</label>
+    <input type="password" name="password" required />
+    <button type="submit">Login</button>
+  </form>
+  <p style="text-align:center; margin-top:15px;">
+    Don’t have an account? <a href="/register">Register</a>
+  </p>
+</div>

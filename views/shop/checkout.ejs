@@ -1,0 +1,57 @@
+
+<h2>Checkout</h2>
+<form id="checkoutForm" method="POST" action="/api/checkout">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+  <label>Full Name</label>
+  <input type="text" name="name" required/>
+
+  <label>Email</label>
+  <input type="email" name="email" required/>
+
+  <label>Phone</label>
+  <input type="text" name="phone" required pattern="^[0-9]{10,15}$" />
+
+  <label>Address</label>
+  <input type="text" name="address" required/>
+
+  <label>Payment Method</label>
+  <select name="paymentMethod">
+    <option value="COD">Cash on Delivery</option>
+    <option value="CARD">Card (Stripe)</option>
+  </select>
+
+  <button type="submit">Pay</button>
+</form>
+
+<script>
+  const form = document.getElementById("checkoutForm");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const body = {};
+    formData.forEach((v, k) => body[k] = v);
+
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-csrf-token": "<%= csrfToken %>"
+      },
+      body: JSON.stringify(body)
+    });
+
+    const data = await res.json();
+
+    if (data.url) {
+      // Stripe checkout redirect
+      window.location.href = data.url;
+    } else if (data.message) {
+      // COD order success
+      alert(data.message);
+      window.location.href = "/success";
+    } else if (data.error) {
+      alert(data.error);
+    }
+  });
+</script>

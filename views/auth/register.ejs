@@ -1,0 +1,24 @@
+
+<div class="form-container">
+  <h2>Create account</h2>
+  <% if (typeof error !== 'undefined') { %><p class="error"><%= error %></p><% } %>
+  <form action="/register" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label>Username</label>
+    <input type="text" name="username" required />
+
+    <label>Email</label>
+    <input type="email" name="email" required />
+
+    <label>Phone</label>
+    <input type="tel" name="phone" placeholder="+97155XXXXXXX" required />
+
+    <label>Password</label>
+    <input type="password" name="password" required />
+
+    <button type="submit">Register</button>
+  </form>
+  <p style="text-align:center; margin-top:15px;">
+    Have an account? <a href="/login">Login</a>
+  </p>
+</div>

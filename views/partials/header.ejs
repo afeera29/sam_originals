@@ -1,0 +1,20 @@
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="brand">SAM Originals</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/cart">Cart (<%= (cart || []).reduce((s,i)=>s+i.qty,0) %>)</a>
+      <% if (isAuthenticated) { %>
+        <span class="user-greet">Hello, <%= user.username %></span>
+        <form action="/logout" method="POST" style="display:inline">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn small" type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
